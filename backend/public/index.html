@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Gift Art — Luxury Digital Invitations</title>
+  <meta name="description"
+    content="Premium digital invitations, wedding websites, event stationery and customized gifts crafted for life's most memorable celebrations." />
+  <meta property="og:title" content="Creative Gift Art — Luxury Digital Invitations" />
+  <meta property="og:description"
+    content="Beautifully crafted invitations for weddings, engagements, birthdays and more." />
+  <meta property="og:type" content="website" />
+  <!-- Phase 1 LCP optimization: preload the hero video poster so the largest
+       element paints before the JS bundle boots. Same URL as the <video poster>
+       below, so the browser fetches it once and reuses the cached response. -->
+  <link rel="preload" as="image" href="/hero-poster.jpg" fetchpriority="high" />
+
+  <!-- Google Fonts — non-blocking loading strategy (Phase 2 Step 3)            -->
+  <!-- preconnect hints warm up the DNS + TCP + TLS handshakes before the        -->
+  <!-- stylesheet is fetched, reducing the effective round-trip penalty.         -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!--
+    Fonts URL notes:
+    • Playfair Display: 0,400 (body weight) + 0,700 (heading bold, h1-h4 UA default) + 1,400 (italic accent).
+      Removed 0,500 and 0,600 — confirmed unused (no font-medium/font-semibold ever co-occurs with font-serif).
+    • Inter: 400 + 500 + 600 only.
+      Removed 300 (font-light) and 700 (font-bold) — confirmed unused in source.
+    • Instrument Serif: ital@0;1 unchanged — used as italic display accent throughout.
+
+    Loading strategy: rel="preload" as="style" fetches the CSS in parallel
+    without applying it (no inline onload handler → no CSP violation).
+    The actual <link rel="stylesheet"> is created from the JS bundle in
+    main.jsx (CSP-safe — no inline event handler). The browser reuses the
+    preloaded response from cache. The <noscript> fallback applies the
+    stylesheet directly for users with JS disabled.
+  -->
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+  />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+  </noscript>
+  <script type="module" crossorigin src="/assets/index-BjI09bp3.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-BR08p5Jb.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-router-CxudwItv.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D5BqMRx2.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-motion-C40KMmHe.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-B5WC16L2.css">
+</head>
+
+<body>
+  <div id="root">
+    <!--
+      Static hero poster — THE LCP ELEMENT.
+
+      Painted by the browser from the initial HTML before JS executes. This
+      is the key Phase 4 optimization: the browser discovers the <img> from
+      the HTML itself (not from React), so LCP is recorded at the time the
+      image paints — before the JS bundle downloads, parses, or executes.
+
+      When React mounts (~2.4 s), it replaces #root content. Hero.jsx
+      renders its own poster <img> at the same URL and position, so the
+      transition is seamless — the user sees the same image with no flicker.
+      LCP is already locked in from the static <img> paint.
+
+      The <link rel="preload" as="image" href="/hero-poster.jpg"> in <head>
+      fetches the bytes in parallel. This <img> reuses the cached response —
+      no duplicate download.
+
+      height: min(56.25vw, 78vh, 780px) approximates the responsive hero
+      dimensions without media queries:
+        • Mobile (≤640 px):  56.25vw = width × 9/16 → matches 16:9 aspect ratio
+        • Desktop (≥640 px): 78vh and 780px cap → matches clamp(420,78vh,780)
+      React corrects the exact dimensions on mount via the .hero-section class.
+    -->
+    <img
+      src="/hero-poster.jpg"
+      alt="Creative Gift Art luxury invitations"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+      style="width:100%;height:min(56.25vw,78vh,780px);object-fit:contain;position:absolute;top:0;left:0;"
+    />
+  </div>
+</body>
+
+</html>
