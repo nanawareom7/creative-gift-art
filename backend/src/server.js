@@ -30,6 +30,41 @@ const app = express();
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' }, // Allow image serving
+
+    // Content Security Policy — Helmet defaults are preserved via useDefaults.
+    // Only two directives are extended additively so YouTube embeds work:
+    //
+    //   frame-src  'self' + YouTube embed origins
+    //     → allows <iframe src="https://www.youtube.com/embed/..."> on
+    //       template detail pages. Without an explicit frame-src, frames fall
+    //       back to default-src 'self' and the browser blocks YouTube with:
+    //       "Framing 'https://www.youtube.com/' violates ... default-src 'self'".
+    //       youtube-nocookie.com is included so privacy-enhanced embed URLs
+    //       (https://www.youtube-nocookie.com/embed/ID) also load.
+    //
+    //   img-src    'self' data: + YouTube thumbnail hosts
+    //     → allows template cards to display YouTube-generated poster images
+    //       (img.youtube.com / i.ytimg.com) for video templates.
+    //
+    // All other Helmet CSP defaults (default-src, script-src, style-src,
+    // object-src 'none', script-src-attr 'none', frame-ancestors, etc.)
+    // remain fully intact — CSP is NOT disabled or weakened elsewhere.
+    contentSecurityPolicy: {
+      useDefaults: true,
+      directives: {
+        frameSrc: [
+          "'self'",
+          'https://www.youtube.com',
+          'https://www.youtube-nocookie.com',
+        ],
+        imgSrc: [
+          "'self'",
+          'data:',
+          'https://img.youtube.com',
+          'https://i.ytimg.com',
+        ],
+      },
+    },
   })
 );
 
